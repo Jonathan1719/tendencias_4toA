@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   build:
@@ -33,6 +34,13 @@ jobs:
     - name: Test with pytest
       run: pytest -v 
 
-        #5. 
+        #5. Construir imagen de Docker
+    - name: Build Docker image
+      run: docker build -t ghcr.io/jonathan1719/tendencias_4toa:1.0.0 .
+
+        #6. Login a GitHub - se debe crear la variable o secret JACH_TOKEN
+    - name: Login en GitHub Registry
+      run: |
+        echo "${{ secrets.JACH_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
         
